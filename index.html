@@ -90,6 +90,21 @@
     .page-animate {
       animation: fadeSlideUp 0.32s ease-out forwards;
     }
+    /* Standout AgenticCore AI Navigation Pill */
+    @keyframes aiPulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.35), 0 4px 14px -2px rgba(6, 182, 212, 0.3); }
+      50% { box-shadow: 0 0 0 5px rgba(79, 70, 229, 0), 0 6px 20px -2px rgba(79, 70, 229, 0.45); }
+    }
+    .nav-ai-standout {
+      animation: aiPulseBorder 3.2s infinite ease-in-out;
+    }
+    .bg-ai-mesh {
+      background-color: #060B16;
+      background-image:
+        radial-gradient(at 10% 15%, rgba(79, 70, 229, 0.35) 0px, transparent 50%),
+        radial-gradient(at 88% 20%, rgba(6, 182, 212, 0.28) 0px, transparent 48%),
+        radial-gradient(at 50% 90%, rgba(168, 85, 247, 0.22) 0px, transparent 55%);
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white flex flex-col min-h-screen overflow-x-hidden">
@@ -135,6 +150,44 @@
              class="nav-link px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-blue-600 hover:bg-slate-100/80 transition-colors">
             Home
           </a>
+
+          <!-- STANDOUT AI MENU ITEM: AgenticCore AI (Dropdown with AI Governance) -->
+          <div class="relative nav-dropdown mx-1">
+            <a href="#ai/agenticcore" data-route="ai/agenticcore" id="nav-ai"
+               class="nav-link nav-ai-standout inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-extrabold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-600 hover:from-indigo-500 hover:via-purple-500 hover:to-cyan-500 transition-all border border-white/25">
+              <svg class="w-4 h-4 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z" />
+              </svg>
+              <span>AgenticCore<sup class="text-[9px] font-bold ml-0.5 opacity-90">AI</sup></span>
+              <span class="px-1.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-white/20 text-white">New</span>
+            </a>
+            <div class="nav-dropdown-menu absolute left-0 mt-2 w-80 rounded-2xl bg-navy-950/95 backdrop-blur-xl shadow-2xl border border-indigo-500/30 p-2.5 z-50 text-white">
+              <div class="px-3 py-2 border-b border-slate-800 mb-1 flex items-center justify-between">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Agentic AI Practice</p>
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              </div>
+              <a href="#ai/agenticcore" data-route="ai/agenticcore"
+                 class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 transition-colors group">
+                <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </span>
+                <div>
+                  <div class="text-sm font-bold text-white group-hover:text-cyan-300">AgenticCore™ AI Overview</div>
+                  <div class="text-xs text-slate-400">P.R.I.S.M.™ framework, agents &amp; solutioning</div>
+                </div>
+              </a>
+              <a href="#ai/governance" data-route="ai/governance"
+                 class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/10 transition-colors group mt-1">
+                <span class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-emerald-500 group-hover:text-navy-950 transition-colors">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </span>
+                <div>
+                  <div class="text-sm font-bold text-white group-hover:text-emerald-300">AI Governance &amp; Trust</div>
+                  <div class="text-xs text-slate-400">Responsible AI, guardrails &amp; compliance</div>
+                </div>
+              </a>
+            </div>
+          </div>
 
           <!-- 2. Services (Dropdown with 5 Service Pages) -->
           <div class="relative nav-dropdown">
@@ -367,6 +420,32 @@
         Home
       </a>
 
+      <!-- Mobile Standout AgenticCore AI Section -->
+      <div class="rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-600 p-0.5 shadow-md">
+        <div class="bg-navy-950 rounded-[14px] overflow-hidden text-white">
+          <button type="button" id="mobile-ai-toggle" class="w-full flex items-center justify-between px-4 py-3 text-base font-extrabold">
+            <span class="inline-flex items-center gap-2">
+              <svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z" />
+              </svg>
+              <span>AgenticCore™ AI</span>
+              <span class="px-1.5 py-0.5 rounded-full text-[9px] font-black uppercase bg-cyan-400/20 text-cyan-200">New</span>
+            </span>
+            <svg id="mobile-ai-chevron" class="w-5 h-5 text-cyan-300 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="mobile-ai-list" class="hidden px-3 pb-3 space-y-1">
+            <a href="#ai/agenticcore" data-route="ai/agenticcore" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-cyan-100 hover:bg-white/10">
+              AgenticCore™ AI Overview
+            </a>
+            <a href="#ai/governance" data-route="ai/governance" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-emerald-200 hover:bg-white/10">
+              AI Governance &amp; Responsible AI
+            </a>
+          </div>
+        </div>
+      </div>
+
       <!-- Mobile Services Accordion -->
       <div class="rounded-xl bg-slate-50/80 border border-slate-200/70 overflow-hidden">
         <button type="button" id="mobile-services-toggle" class="w-full flex items-center justify-between px-4 py-3 text-base font-semibold text-navy-900">
@@ -503,6 +582,8 @@
         <div class="lg:col-span-3 space-y-4">
           <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white">Our Services</h3>
           <ul class="space-y-2.5 text-sm">
+            <li><a href="#ai/agenticcore" data-route="ai/agenticcore" class="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors">AgenticCore™ AI Solutions</a></li>
+            <li><a href="#ai/governance" data-route="ai/governance" class="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors">AI Governance &amp; Trust</a></li>
             <li><a href="#services/data-governance" data-route="services/data-governance" class="text-slate-400 hover:text-white transition-colors">Data Governance &amp; Compliance</a></li>
             <li><a href="#services/ai-marketing-product" data-route="services/ai-marketing-product" class="text-slate-400 hover:text-white transition-colors">AI-Based Marketing &amp; Product Development</a></li>
             <li><a href="#services/master-data-management" data-route="services/master-data-management" class="text-slate-400 hover:text-white transition-colors">Master Data Management (MDM)</a></li>
@@ -2763,6 +2844,355 @@
     }
 
     // 10. CONTACT US PAGE (Pre-wired for Web3Forms)
+    // =====================================================================
+    // NEW: AGENTICCORE™ AI PRACTICE PAGE (#ai/agenticcore)
+    // =====================================================================
+    function renderAgenticCorePage() {
+      return `
+        <div class="page-animate">
+          <!-- HERO: Futuristic Agentic AI Command Banner -->
+          <section class="bg-ai-mesh text-white relative overflow-hidden py-20 lg:py-28">
+            <div class="absolute inset-0 bg-enterprise-grid opacity-25 pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                  <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-indigo-500/20 border border-cyan-400/35 text-cyan-200 text-xs font-bold tracking-wider uppercase">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <span>Piruzi Infotech &bull; AgenticCore™ AI Practice</span>
+                  </div>
+                  <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.1] tracking-tight">
+                    Autonomous <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-300">Agentic AI</span> Engineered for Enterprise Impact
+                  </h1>
+                  <p class="text-lg text-slate-300 leading-relaxed max-w-2xl">
+                    Move beyond passive chatbots. Partner with Piruzi Infotech to architect, govern, and deploy goal-driven multi-agent AI workflows that reason, collaborate, and execute complex business processes safely at enterprise scale.
+                  </p>
+                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                    <a href="#contact?service=ai-marketing-product" data-route="contact?service=ai-marketing-product"
+                       class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-600 hover:opacity-95 shadow-lg shadow-indigo-600/30 transition-all">
+                      <span>Launch Your Agentic AI Roadmap</span>
+                      <span>&rarr;</span>
+                    </a>
+                    <a href="#ai/governance" data-route="ai/governance"
+                       class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-sm font-bold text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/35 transition-all">
+                      <span>Explore AI Governance</span>
+                      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Right Side: Multi-Agent Telemetry Card -->
+                <div class="lg:col-span-5">
+                  <div class="rounded-3xl p-6 sm:p-7 bg-white/5 border border-white/15 backdrop-blur-md shadow-2xl space-y-5">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                      <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">2026 Enterprise Shift</p>
+                        <h3 class="font-display font-bold text-lg text-white">From Copilots to Agentic Workflows</h3>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">Active</span>
+                    </div>
+                    <div class="space-y-3">
+                      <div class="p-3.5 rounded-xl bg-navy-900/90 border border-indigo-500/30 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-xs font-black">01</span>
+                        <div class="text-xs"><strong class="text-white">Reasoning &amp; Planning:</strong> <span class="text-slate-400">Breaks complex goals into multi-step actions</span></div>
+                      </div>
+                      <div class="p-3.5 rounded-xl bg-navy-900/90 border border-cyan-500/30 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-xs font-black">02</span>
+                        <div class="text-xs"><strong class="text-white">Tool &amp; API Execution:</strong> <span class="text-slate-400">Acts securely across ERP, CRM &amp; Lakehouses</span></div>
+                      </div>
+                      <div class="p-3.5 rounded-xl bg-navy-900/90 border border-emerald-500/30 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-black">03</span>
+                        <div class="text-xs"><strong class="text-white">Human-in-the-Loop Guardrails:</strong> <span class="text-slate-400">Full auditability &amp; policy enforcement</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 1. LATEST INDUSTRY TRENDS IN AI ADOPTION -->
+          <section class="py-16 bg-white border-b border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Market Momentum</span>
+                <h2 class="font-display font-extrabold text-3xl text-navy-900 mt-2">
+                  Latest Industry Trends Shaping Enterprise AI Adoption
+                </h2>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+                  <div class="font-display font-extrabold text-3xl text-indigo-600">33%</div>
+                  <div class="text-sm font-bold text-navy-900 mt-1">Agentic Enterprise Software</div>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">Analysts project a rapid surge of enterprise applications embedding autonomous agentic AI to automate daily operational decisions.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+                  <div class="font-display font-extrabold text-3xl text-cyan-600">Multi-Agent</div>
+                  <div class="text-sm font-bold text-navy-900 mt-1">Collaborative Orchestration</div>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">Organizations are moving from single-prompt LLMs to specialized agent teams handling research, validation, compliance, and execution.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+                  <div class="font-display font-extrabold text-3xl text-purple-600">SLMs + RAG</div>
+                  <div class="text-sm font-bold text-navy-900 mt-1">Private Domain Grounding</div>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">Small, cost-efficient Language Models paired with governed enterprise RAG are replacing generic public LLM wrappers for accuracy and privacy.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+                  <div class="font-display font-extrabold text-3xl text-emerald-600">Trust-First</div>
+                  <div class="text-sm font-bold text-navy-900 mt-1">Mandatory AI Governance</div>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">With the EU AI Act, NIST AI RMF, and DPDPA, enterprises now treat AI governance and auditability as prerequisites for production launch.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. CLIENT PAIN POINTS WE SOLVE -->
+          <section class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-3xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-600">01 &bull; Enterprise Obstacles</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mt-2">
+                  Key Pain Points Blocking Your AI Transformation
+                </h2>
+                <p class="text-slate-600 mt-2 text-base">
+                  Most organizations stall between exciting AI proofs-of-concept and reliable, revenue-generating production systems. AgenticCore™ eliminates these core blockers.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${[
+                  { title: 'Pilot Purgatory & Unclear ROI', desc: 'Disconnected GenAI demos that never reach production or tie back to measurable cost savings and revenue lift.' },
+                  { title: 'Fragmented & Ungoverned Data', desc: 'Siloed ERP, CRM, and lakehouse data causing inconsistent outputs, poor context retrieval, and broken trust.' },
+                  { title: 'Hallucinations & Reliability Risk', desc: 'Unpredictable LLM responses that erode customer confidence and fail strict enterprise accuracy thresholds.' },
+                  { title: 'Shadow AI & Compliance Exposure', desc: 'Employees pasting sensitive IP or PII into public AI tools without visibility, access controls, or regulatory audit trails.' },
+                  { title: 'Runaway Token & Cloud Costs', desc: 'Over-reliance on oversized foundation models driving unsustainable inference expenses as usage scales.' },
+                  { title: 'Talent & Integration Bottlenecks', desc: 'Shortage of architects experienced in securely wiring autonomous agents into legacy enterprise APIs and workflows.' }
+                ].map((pain, idx) => `
+                  <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card hover:border-rose-300 transition-all">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-rose-50 text-rose-600 font-display font-bold text-xs mb-4">0${idx + 1}</span>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2">${pain.title}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">${pain.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. PROPRIETARY FRAMEWORK: P.R.I.S.M.™ AGENTIC AI FRAMEWORK -->
+          <section class="py-20 bg-navy-950 text-white relative overflow-hidden">
+            <div class="absolute inset-0 bg-enterprise-grid opacity-20 pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+              <div class="max-w-3xl mx-auto text-center mb-14 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
+                  02 &bull; Our Proprietary Methodology
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                  The P.R.I.S.M.™ Agentic AI Framework
+                </h2>
+                <p class="text-slate-300">
+                  A structured, five-stage enterprise blueprint taking your organization from AI readiness to self-optimizing, governed multi-agent operations.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                ${[
+                  { letter: 'P', title: 'Prioritize & Discover', desc: 'Identify high-ROI agentic use cases, assess data readiness, and align executive KPIs.' },
+                  { letter: 'R', title: 'Ready Data & Knowledge', desc: 'Unify structured/unstructured data, MDM golden records, and vector embeddings.' },
+                  { letter: 'I', title: 'Intelligent Agent Design', desc: 'Architect multi-agent orchestration, memory, tool-calling APIs, and RAG pipelines.' },
+                  { letter: 'S', title: 'Safeguard & Govern', desc: 'Embed hallucination evals, PII masking, RBAC, and human-in-the-loop approvals.' },
+                  { letter: 'M', title: 'Monitor & Scale', desc: 'Deploy LLMOps observability, latency/cost FinOps, and continuous agent feedback loops.' }
+                ].map(step => `
+                  <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-cyan-400/50 transition-all flex flex-col justify-between">
+                    <div>
+                      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 font-display font-extrabold text-2xl text-white flex items-center justify-center mb-4 shadow-lg">
+                        ${step.letter}
+                      </div>
+                      <h3 class="font-display font-bold text-base text-white mb-2">${step.title}</h3>
+                      <p class="text-xs text-slate-300 leading-relaxed">${step.desc}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. AI SOLUTIONING: WHAT PIRUZI INFOTECH BUILDS -->
+          <section class="py-20 bg-white border-b border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-3xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-600">03 &bull; AI Solutioning Portfolio</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mt-2">
+                  Production-Ready Agentic AI Solutions
+                </h2>
+                <p class="text-slate-600 mt-2">End-to-end engineering tailored to your cloud stack (AWS, Azure, GCP, Snowflake, Databricks).</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                ${[
+                  { tag: 'Orchestration', title: 'Autonomous Workflow Agents', desc: 'Multi-agent systems that automate ticket triage, procurement approvals, invoice reconciliation, and claims processing.' },
+                  { tag: 'Knowledge AI', title: 'Enterprise RAG & Copilots', desc: 'Citation-backed assistants grounded in internal policies, SOPs, product manuals, and data catalogs with strict RBAC.' },
+                  { tag: 'Revenue & CX', title: 'AI Marketing & Growth Agents', desc: 'Hyper-personalized campaign orchestration, predictive churn retention, and next-best-offer conversational experiences.' },
+                  { tag: 'Data & BI', title: 'Text-to-SQL & DataOps Agents', desc: 'Self-service analytical agents that query governed semantic layers and proactively detect pipeline anomalies.' },
+                  { tag: 'Engineering', title: 'Legacy Code & ETL Modernization', desc: 'Agentic accelerators that analyze, document, and migrate legacy SQL/ETL scripts into modular dbt & cloud lakehouses.' },
+                  { tag: 'Compliance', title: 'Policy & Audit Automation Agents', desc: 'Continuous regulatory mapping, contract extraction, and automated PII/PHI classification across enterprise repositories.' }
+                ].map(sol => `
+                  <div class="rounded-2xl p-7 bg-slate-50 border border-slate-200/90 hover:border-indigo-400 hover:bg-white hover:shadow-xl transition-all">
+                    <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-indigo-100 text-indigo-700 mb-4">${sol.tag}</span>
+                    <h3 class="font-display font-bold text-xl text-navy-900 mb-2">${sol.title}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">${sol.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. ADVANTAGES OF PARTNERING WITH PIRUZI INFOTECH -->
+          <section class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-3xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-600">04 &bull; Why Piruzi Infotech</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mt-2">
+                  The Piruzi Advantage for Your AI Journey
+                </h2>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${[
+                  { metric: 'Data-First DNA', desc: 'Unlike pure-play AI shops, our roots in Data Governance, MDM, and Cloud Engineering guarantee clean, trusted data feeds.' },
+                  { metric: 'Vendor-Agnostic', desc: 'Zero lock-in. We deploy best-fit combinations of OpenAI, Anthropic, Gemini, open-source SLMs, LangGraph, and cloud AI stacks.' },
+                  { metric: '2–4x Faster Value', desc: 'Reusable agent blueprints, evaluation harnesses, and CI/CD templates dramatically compress time-to-production.' },
+                  { metric: 'Built-in FinOps', desc: 'Smart model routing, semantic caching, and token budgets keep enterprise AI inference costs predictable as you scale.' }
+                ].map(adv => `
+                  <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-card">
+                    <div class="font-display font-extrabold text-xl text-navy-900 mb-2">${adv.metric}</div>
+                    <p class="text-sm text-slate-600 leading-relaxed">${adv.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. AI GOVERNANCE SPOTLIGHT (Links to Dedicated AI Governance Page) -->
+          <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-emerald-950 text-white p-8 sm:p-12 lg:p-14 shadow-2xl border border-emerald-500/30 flex flex-col lg:flex-row items-center justify-between gap-10">
+                <div class="max-w-2xl space-y-4">
+                  <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                    05 &bull; Trust, Safety &amp; Compliance
+                  </span>
+                  <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">
+                    AI Governance Is the Foundation of Safe Autonomy
+                  </h2>
+                  <p class="text-slate-300 text-base leading-relaxed">
+                    Autonomous agents demand continuous oversight. Explore our dedicated AI Governance practice covering EU AI Act &amp; NIST AI RMF alignment, bias mitigation, guardrails, explainability, and human-in-the-loop accountability.
+                  </p>
+                </div>
+                <div class="shrink-0">
+                  <a href="#ai/governance" data-route="ai/governance"
+                     class="inline-flex items-center gap-2 px-7 py-4 rounded-xl text-sm font-bold text-navy-950 bg-emerald-400 hover:bg-emerald-300 shadow-lg transition-all">
+                    <span>Visit AI Governance Page</span>
+                    <span>&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =====================================================================
+    // NEW: DEDICATED AI GOVERNANCE PAGE (#ai/governance)
+    // =====================================================================
+    function renderAIGovernancePage() {
+      return `
+        <div class="page-animate">
+          <!-- Hero -->
+          <section class="bg-gradient-to-br from-navy-950 via-slate-900 to-emerald-950 text-white py-20 lg:py-24 relative overflow-hidden">
+            <div class="absolute inset-0 bg-enterprise-grid opacity-20 pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+              <nav class="flex items-center gap-2 text-xs font-medium text-slate-400 mb-6">
+                <a href="#home" data-route="home" class="hover:text-white">Home</a>
+                <span>/</span>
+                <a href="#ai/agenticcore" data-route="ai/agenticcore" class="hover:text-cyan-300">AgenticCore™ AI</a>
+                <span>/</span>
+                <span class="text-emerald-300 font-semibold">AI Governance</span>
+              </nav>
+              <div class="max-w-3xl space-y-5">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                  Responsible &amp; Compliant AI
+                </span>
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight">
+                  Enterprise AI Governance: Scaling Innovation With Uncompromising Trust
+                </h1>
+                <p class="text-lg text-slate-300 leading-relaxed">
+                  As AI systems evolve from passive advisors to autonomous agents, unmanaged risk threatens brand reputation, customer privacy, and regulatory standing. Piruzi Infotech operationalizes AI Governance by design.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-2">
+                  <a href="#contact?service=data-governance" data-route="contact?service=data-governance"
+                     class="px-6 py-3.5 rounded-xl text-sm font-bold text-navy-950 bg-emerald-400 hover:bg-emerald-300 transition-all">
+                    Request an AI Governance Assessment &rarr;
+                  </a>
+                  <a href="#ai/agenticcore" data-route="ai/agenticcore"
+                     class="px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-white/10 hover:bg-white/15 border border-white/20 transition-all">
+                    &larr; Back to AgenticCore™ AI
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Why AI Governance Matters -->
+          <section class="py-16 bg-white border-b border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-3xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Strategic Imperative</span>
+                <h2 class="font-display font-extrabold text-3xl text-navy-900 mt-2">
+                  Why AI Governance Matters Now More Than Ever
+                </h2>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200/90">
+                  <h3 class="font-display font-bold text-xl text-navy-900 mb-2">Regulatory Readiness</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed">Stay ahead of global mandates including the EU AI Act, NIST AI Risk Management Framework (RMF), ISO/IEC 42001, GDPR, and India’s DPDPA.</p>
+                </div>
+                <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200/90">
+                  <h3 class="font-display font-bold text-xl text-navy-900 mb-2">Preventing Hallucinations &amp; Bias</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed">Ensure agentic decisions are fair, grounded in verified enterprise data, and free from discriminatory drift or fabricated claims.</p>
+                </div>
+                <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200/90">
+                  <h3 class="font-display font-bold text-xl text-navy-900 mb-2">IP Protection &amp; Data Privacy</h3>
+                  <p class="text-sm text-slate-600 leading-relaxed">Eliminate Shadow AI risks by enforcing automated PII redaction, prompt/output filtering, and zero-retention enterprise model contracts.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6 Pillars of Piruzi AI Governance -->
+          <section class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-3xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Our Governance Blueprint</span>
+                <h2 class="font-display font-extrabold text-3xl text-navy-900 mt-2">
+                  Six Pillars of Trusted Agentic AI Operations
+                </h2>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${[
+                  { num: '01', title: 'AI Inventory & Risk Tiering', desc: 'Maintain a centralized registry of all models, prompts, and autonomous agents classified by business and regulatory risk tier.' },
+                  { num: '02', title: 'Data Lineage & Grounding', desc: 'Trace every RAG answer and model prediction back to certified, governed enterprise data sources and MDM golden records.' },
+                  { num: '03', title: 'Guardrails & Security Red-Teaming', desc: 'Protect against prompt injection, jailbreaks, and toxic outputs with automated input/output policy firewalls.' },
+                  { num: '04', title: 'Human-in-the-Loop (HITL) Controls', desc: 'Define clear approval gates for high-impact agent actions across finance, healthcare, legal, and customer operations.' },
+                  { num: '05', title: 'Explainability & Audit Trails', desc: 'Log agent reasoning steps, tool invocations, citations, and model versions for full regulatory inspectability.' },
+                  { num: '06', title: 'Continuous Drift & Cost Monitoring', desc: 'Track accuracy, fairness metrics, latency, and token spend in real time with automated rollback triggers.' }
+                ].map(p => `
+                  <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-card">
+                    <span class="text-xs font-extrabold text-emerald-600">${p.num}</span>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mt-2 mb-2">${p.title}</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">${p.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
     function renderContactPage(queryParams = {}) {
       const preselectedService = queryParams.service || '';
       const preselectedRole = queryParams.role || '';
@@ -2872,7 +3302,7 @@
                       <p class="text-sm text-slate-500 mt-1">All fields marked with <span class="text-rose-500">*</span> are required.</p>
                     </div>
 
-                    <!-- Subtle GitHub Deployment Setup Notice for Site Owner 
+                    <!-- Subtle GitHub Deployment Setup Notice for Site Owner
                     <div class="mb-6 p-3.5 rounded-xl bg-amber-50 border border-amber-200/90 text-xs text-amber-900 flex items-start gap-2.5">
                       <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                       <div>
@@ -2880,6 +3310,7 @@
                       </div>
                     </div>
                     -->
+                      
                     <!-- WEB3FORMS FORM -->
                     <form id="piruzi-contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-5">
                       <!-- Web3Forms Required Access Key & Metadata -->
@@ -3018,14 +3449,15 @@
       });
 
       let activeId = 'nav-home';
-      if (path.startsWith('services/')) activeId = 'nav-services';
+      if (path.startsWith('ai/')) activeId = 'nav-ai';
+      else if (path.startsWith('services/')) activeId = 'nav-services';
       else if (path.startsWith('industries/')) activeId = 'nav-industries';
       else if (path === 'insights' || path.startsWith('case-study/')) activeId = 'nav-insights';
       else if (path === 'about' || path === 'careers') activeId = 'nav-company';
       else if (path === 'contact') activeId = 'nav-contact';
 
       const activeEl = document.getElementById(activeId);
-      if (activeEl && activeId !== 'nav-contact') {
+      if (activeEl && activeId !== 'nav-contact' && activeId !== 'nav-ai') {
         activeEl.classList.remove('text-slate-700');
         activeEl.classList.add('text-blue-600', 'bg-blue-50/80');
       }
@@ -3045,6 +3477,10 @@
 
       if (path === 'home' || path === '') {
         root.innerHTML = renderHomePage();
+      } else if (path === 'ai/agenticcore') {
+        root.innerHTML = renderAgenticCorePage();
+      } else if (path === 'ai/governance') {
+        root.innerHTML = renderAIGovernancePage();
       } else if (path.startsWith('services/')) {
         const serviceId = path.replace('services/', '');
         root.innerHTML = renderServicePage(serviceId);
@@ -3188,6 +3624,16 @@
       });
 
       // Mobile Sub-menu Accordions
+      const aiToggle = document.getElementById('mobile-ai-toggle');
+      const aiList = document.getElementById('mobile-ai-list');
+      const aiChev = document.getElementById('mobile-ai-chevron');
+      if (aiToggle) {
+        aiToggle.addEventListener('click', () => {
+          aiList.classList.toggle('hidden');
+          aiChev.classList.toggle('rotate-180');
+        });
+      }
+
       const svcToggle = document.getElementById('mobile-services-toggle');
       const svcList = document.getElementById('mobile-services-list');
       const svcChev = document.getElementById('mobile-services-chevron');
